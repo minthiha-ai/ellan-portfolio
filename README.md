@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ellen – Portfolio
+
+A professional portfolio site for **Ellen**, built with Next.js, TypeScript, Tailwind CSS, and Framer Motion. Features light/dark theme, smooth scrolling (Lenis), and scroll-triggered animations.
+
+## Tech Stack
+
+- **[Next.js 16](https://nextjs.org)** (App Router)
+- **[TypeScript](https://www.typescriptlang.org/)**
+- **[Tailwind CSS v4](https://tailwindcss.com/)**
+- **[Framer Motion](https://www.framer.com/motion/)** – animations and staggered entry
+- **[Lenis](https://lenis.dev/)** – smooth momentum scrolling
+- **Font:** [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) (Google Fonts)
+
+## Features
+
+- **Theme:** Light/Dark mode with `ThemeContext`; preference stored in `localStorage`
+- **Navbar:** Sticky, glassmorphism (backdrop blur), scroll-based opacity; smooth scroll links (About, Experience, Awards, Activities, Projects, Certificates, Contact)
+- **Sections:** Hero (profile + CTA), About, Experience timeline, Awards grid, Activities grid, Projects & Content, Certificates list, Contact form
+- **Animations:** Staggered entry for cards and list items (Framer Motion `staggerChildren`); image hover scale + overlay on Awards, Activities, and Projects
+- **Responsive:** Mobile-first layout with breakpoints for tablet and desktop
+
+## Project Structure
+
+```
+src/
+├── app/
+│   ├── layout.tsx      # Root layout, ThemeProvider, SmoothScroll, Navbar
+│   ├── page.tsx        # Home page – all sections and content
+│   └── globals.css     # Tailwind, CSS variables, fonts
+├── components/
+│   ├── Navbar.tsx      # Sticky nav with Lenis scroll + theme toggle
+│   ├── Section.tsx     # Section wrapper with fade-in (Framer Motion)
+│   └── SmoothScroll.tsx # Lenis React wrapper
+└── context/
+    └── ThemeContext.tsx # Light/Dark theme state and provider
+```
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command        | Description              |
+|----------------|--------------------------|
+| `npm run dev`  | Start dev server         |
+| `npm run build`| Build for production     |
+| `npm run start`| Start production server  |
+| `npm run lint` | Run ESLint               |
 
-## Learn More
+## Customization
 
-To learn more about Next.js, take a look at the following resources:
+- **Content:** Edit section data and copy in `src/app/page.tsx` (e.g. `experienceItems`, `awardsCards`, `activitiesData`).
+- **Images:** Replace placeholder URLs (e.g. from [placehold.co](https://placehold.co)) with your own; ensure external domains are in `next.config.ts` `images.remotePatterns` if using `next/image` for external URLs.
+- **Contact:** Update email, phone, and location in the Contact section; wire the form to your backend or a service (e.g. Formspree, Resend) as needed.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The app is static-friendly and can be deployed to [Vercel](https://vercel.com), Netlify, or any platform that supports Next.js. For Vercel:
 
-## Deploy on Vercel
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/vercel/next.js/tree/canary/examples/with-tailwindcss)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+© Ellen. All rights reserved.
